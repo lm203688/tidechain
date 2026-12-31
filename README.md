@@ -2,7 +2,7 @@
 
 Book 18 of Compile Errors: Volume II. A calm Hashiwokakero (Bridges) logic puzzle for iPhone and iPad, built with Godot 4.8.
 
-Status: M2 complete locally. M0 rules/data, M1 playable UI and captures, and M2 release assets (icon, 14 store frames, three static pages, 12 gallery shots, web facts, metadata draft, export preset, CI and release status) are present. M3 repository, Pages publication, review recording, App Store Connect record, archive and submission are not built yet.
+Status: M3 in progress. M0 rules/data, M1 playable UI and captures, M2 release assets, and M3 GitHub repository, Pages, CI, review recording and signed Xcode 27 IPA are complete. ASC app record, metadata, privacy, availability, Build 1 upload and submission await manual ASC web login; App Apple ID is not assigned yet; no approval or launch is claimed.
 
 ## M0 layout
 
@@ -54,10 +54,17 @@ Expected UI smoke: `UI CHECKS: 5578 assertions, 0 failures` / `UI TEST PASS`.
 - `tools/make_web_shots.py` - 12 gallery JPEGs (360x640) in `web/shots/`.
 - `tools/make_web_facts.py` - `docs/web_facts.json` generated from `data/levels.json`.
 - `index.html`, `privacy.html`, `support.html` - static English ASCII pages with no script and no external URL; fonts in `web/fonts/`.
-- `docs/APP_STORE_METADATA_DRAFT.md` - identity, description, 153-char promotional text, 93-char keywords, planned URLs and 3,975-char Guideline 2.1 review notes.
+- `docs/APP_STORE_METADATA_DRAFT.md` - identity, description, 153-char promotional text, 93-char keywords, planned URLs and final 3,984-char Guideline 2.1 review notes.
 - `export_presets.cfg` - iOS preset, bundle `com.lixing.compileerrorstidechain`, team `98KA35Y747`, minimum iOS 16.0, project-only export.
 - `.github/workflows/ci.yml` - `tidechain-ci`, capturing three tiers, regenerating store frames, web shots, facts and contact sheets, and running `tools/check_pages.py`.
-- `RELEASE_STATUS.md` - current state, M0-M2 verification and M3 gates.
+- `RELEASE_STATUS.md` - current state, M0-M3 verification and remaining gates.
+
+## M3 status
+
+- Repo `https://github.com/lm203688/tidechain`; Pages `https://lm203688.github.io/tidechain/`; index, privacy and support pages HTTP 200; CI `tidechain-ci` and Pages runs success.
+- Final review recording `review-recording/tidechain-1.0-review-recording.mp4`: 121.1 s, 720x1280, 20 fps, silent H.264, 1,551,107 bytes, MD5 `57930474068ab10ce74d7564970ba0fc`; drive log confirms all four clean par solves and every screen.
+- ASC bundle resource `H3YPW8F766`; Xcode 27.3 signed archive run `53036427330` success, IPA artifact `tidechain-ipa` `18358518458` (28,009,848 bytes), version 1.0 build 1, minOS 16.0, arm64; upload skipped because ASC app record is not created yet.
+- Blocker: ASC web login expired and was skipped; no App Apple ID yet. Local `setup.py`, `get_ids.py`, `attach_recording.py` and `submit.py` are ready for after the app record exists.
 
 ```powershell
 python tools/make_icon.py
