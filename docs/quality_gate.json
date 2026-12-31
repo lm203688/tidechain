@@ -1,0 +1,114 @@
+{
+  "Q2_tap_targets": {
+    "status": "PASS",
+    "buttons": 23,
+    "below_44": 0,
+    "min": 46.0,
+    "max": 50.0
+  },
+  "Q3_contrast_screen": {
+    "status": "PASS",
+    "fail_colors": [],
+    "rows": {
+      "DIM": {
+        "best_ratio": 7.28,
+        "on": "BG",
+        "hex": "9fb3ad"
+      },
+      "INK": {
+        "best_ratio": 12.24,
+        "on": "PAPER_HI",
+        "hex": "1d2b2b"
+      },
+      "INK_SOFT": {
+        "best_ratio": 6.82,
+        "on": "PAPER_HI",
+        "hex": "405350"
+      },
+      "MUTED": {
+        "best_ratio": 10.04,
+        "on": "BG",
+        "hex": "c3d0c4"
+      },
+      "TEXT": {
+        "best_ratio": 13.4,
+        "on": "BG",
+        "hex": "f2ead8"
+      }
+    }
+  },
+  "Q1_first_frame": {
+    "status": "PASS",
+    "shots": [
+      {
+        "file": "shots/01_title.png",
+        "mean_luma": 56.88,
+        "near_black_ratio": 0.0
+      },
+      {
+        "file": "shots_wide/01_title.png",
+        "mean_luma": 52.34,
+        "near_black_ratio": 0.0
+      }
+    ]
+  },
+  "Q4_asset_uniqueness": {
+    "status": "PASS",
+    "sets": {
+      "store/*.png": {
+        "count": 14,
+        "unique": 14,
+        "duplicates": []
+      },
+      "shots/*.png": {
+        "count": 14,
+        "unique": 14,
+        "duplicates": []
+      },
+      "shots_tall/*.png": {
+        "count": 14,
+        "unique": 14,
+        "duplicates": []
+      },
+      "shots_wide/*.png": {
+        "count": 14,
+        "unique": 14,
+        "duplicates": []
+      },
+      "web/shots/*.jpg": {
+        "count": 12,
+        "unique": 12,
+        "duplicates": []
+      }
+    }
+  },
+  "Q5_guidance": {
+    "status": "PASS",
+    "auto_coach": true,
+    "manual_screen": true,
+    "note": "A manual screen alone is not first-run coaching; confirm rule copy <=120 chars and first move <=2 taps."
+  },
+  "Q6_rescue_tool": {
+    "status": "PASS",
+    "undo": true,
+    "hint": true,
+    "note": "Undo alone passes the minimum; Hint recommended for premium puzzle if playtests show stalls."
+  },
+  "Q8_hooks": {
+    "status": "PASS",
+    "daily": true,
+    "sheet_counter": true,
+    "note_counter": true
+  },
+  "Q9_store_frames": {
+    "status": "PASS",
+    "iphone": 8,
+    "ipad": 6,
+    "note": "Manual: frame 1 must be a real gameplay/HUD screen, not a poster/title card."
+  },
+  "Q10_cleanliness": {
+    "status": "PASS",
+    "placeholder_hits": [],
+    "non_ascii_files": []
+  }
+}

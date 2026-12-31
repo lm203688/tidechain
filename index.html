@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Tide Chain - a calm Hashiwokakero island bridge logic puzzle for iPhone and iPad. Link numbered sea markers with single or double bridges so every marker reaches its clue and all markers form one connected chain. 90 crossings in six chapters plus 366 daily chains. Offline, premium, no ads, no in-app purchases.">
+<title>The Tide Chain - An Island Bridge Logic Puzzle</title>
+<style>
+  @font-face { font-family:"Harbor Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Harbor Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Harbor Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Harbor Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#122428; --bg2:#183136; --panel:rgba(27,53,57,.94); --panel2:rgba(36,70,74,.86); --line:#4e6f6b;
+    --paper:#e8dfc9; --paper-hi:#f2ead8; --brass:#d2a24c; --brass-hi:#f3d38c; --sage:#7fa596; --sage-hi:#a8c9b8; --coral:#e28169; --ink:#1d2b2b; --text:#f2ead8; --muted:#c3d0c4; --dim:#9fb3ad; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Harbor Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--brass-hi); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(210,162,76,.15), transparent 64%),
+    radial-gradient(620px 500px at 4% 24%, rgba(127,165,150,.19), transparent 66%),
+    radial-gradient(900px 620px at 50% 98%, rgba(24,49,54,.7), transparent 68%),
+    linear-gradient(180deg, #0c1b1e 0%, #183136 54%, #0b171a 100%); }
+  .rules { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; background-image:
+    repeating-linear-gradient(0deg, rgba(242,234,216,.045) 0 1px, transparent 1px 58px),
+    repeating-linear-gradient(90deg, rgba(127,165,150,.045) 0 1px, transparent 1px 92px); }
+  .specks { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.7; background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(242,234,216,.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 12%, rgba(210,162,76,.8), transparent 100%),
+    radial-gradient(1.6px 1.6px at 72% 34%, rgba(242,234,216,.6), transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 62%, rgba(168,201,184,.6), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 72%, rgba(242,234,216,.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 8% 88%, rgba(210,162,76,.65), transparent 100%); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(15,32,36,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Harbor Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(210,162,76,.24); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.2em; color:var(--brass-hi); font-weight:400; font-family:"Harbor Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Harbor Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--brass-hi); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Harbor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--brass); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.4vw,104px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff8e8; text-shadow:0 0 36px rgba(210,162,76,.22); }
+  h1.title span { display:block; color:var(--brass-hi); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Harbor Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--paper-hi); }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--brass); box-shadow:0 0 14px var(--brass); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:620px; color:#e5ece1; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(27,53,57,.86); padding:5px 12px; font-family:"Harbor Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text); }
+  .chips li.c { border-color:rgba(127,165,150,.72); color:#cfe4da; } .chips li.r { border-color:rgba(226,129,105,.62); color:#ffc3b1; } .chips li.a { border-color:rgba(210,162,76,.74); color:var(--brass-hi); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Harbor Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--brass); }
+  .btn.primary { background:var(--brass); color:#1b2a2b; border-color:var(--brass); box-shadow:0 0 26px rgba(210,162,76,.22); }
+  .btn.ghost { color:var(--brass-hi); background:rgba(210,162,76,.07); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Harbor Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(210,162,76,.2), rgba(127,165,150,.18) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(210,162,76,.64); box-shadow:0 0 0 1px rgba(242,234,216,.14), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(127,165,150,.62); }
+  .tide-mark { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:2; width:104px; height:76px; border-radius:18px; display:grid; grid-template-columns:1fr 1fr; gap:11px; align-items:center; justify-items:center; background:var(--paper); border:3px solid var(--brass); box-shadow:0 0 34px rgba(210,162,76,.45), 0 12px 34px rgba(0,0,0,.55); }
+  .tide-mark b { width:30px; height:30px; border-radius:50%; background:var(--ink); box-shadow:0 0 0 4px var(--paper), 0 0 0 6px var(--brass); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Harbor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff8e8; }
+  .section-head p { margin:0; color:var(--muted); max-width:880px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--brass); opacity:.9; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--paper-hi); } .loop .panel p { margin:0; color:#e5ece1; font-size:15px; }
+  .loop .num { font-family:"Harbor Mono",monospace; display:inline-block; padding:2px 7px; color:#122428; background:var(--brass); font-size:13px; margin-bottom:10px; }
+  .proof-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(232,223,201,.98), rgba(232,223,201,.91)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .proof-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(78,111,107,.55); }
+  .proof-strip .eq { font-family:"Harbor Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .proof-strip .eq b { color:#2f6664; }
+  .proof-strip small { font-family:"Harbor Mono",monospace; font-size:11px; letter-spacing:.08em; color:#405350; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff8e8; }
+  .copy p { color:#e5ece1; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#e5ece1; } .copy li { margin-bottom:8px; } .copy li b { color:var(--paper-hi); }
+  .copy .eyebrow { font-family:"Harbor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass-hi); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(210,162,76,.62); background:linear-gradient(180deg, rgba(36,70,74,.96), rgba(18,36,40,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(210,162,76,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(18,36,40,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Harbor Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.1em; }
+  .chapter b { display:block; color:#fff8e8; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--brass); } .chapter.c2 { border-top:2px solid var(--sage); } .chapter.c3 { border-top:2px solid var(--coral); }
+  .chapter.c4 { border-top:2px solid var(--brass-hi); } .chapter.c5 { border-top:2px solid var(--sage-hi); } .chapter.c6 { border-top:2px solid #f0b6a3; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(27,53,57,.8); }
+  .stat b { display:block; font-family:"Harbor Mono",monospace; font-size:32px; color:var(--brass-hi); line-height:1; font-weight:400; } .stat span { font-family:"Harbor Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(27,53,57,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(210,162,76,.28); } .gallery figcaption { padding:8px 4px 3px; font-family:"Harbor Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--paper-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#e5ece1; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--sage); } .modes .panel:nth-child(3)::before { background:var(--coral); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:720px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:var(--paper-hi); font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="rules"></div><div class="specks"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Tide Chain icon"><span>THE TIDE CHAIN<small>COMPILE ERRORS / VOLUME II / BOOK 18</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily chain</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 18</div>
+    <h1 class="title">THE TIDE<span>CHAIN</span></h1>
+    <div class="alert-line"><i></i>LINK EVERY MARKER. ONE TIDE CHAIN. - 90 CROSSINGS IN SIX CHAPTERS</div>
+    <p class="lede">A tidal estuary dispatch room before the first ferry, brass sea-markers on dark harbor water and one night dispatcher tying them into a single route. Link numbered islands in the same row or column with single or double bridges so every island gets exactly its stamped number of bridge units, no bridge crosses an active one and every island joins one connected chain. No guessing, no timer, one answer per chart.</p>
+    <ul class="chips"><li class="c">90 crossings</li><li class="a">Six chapters</li><li class="r">8 Press Notes</li><li>366 daily chains</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the crossings</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Crossing one fresh: a five-by-five sea chart with brass-rimmed numbered islands">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Crossing two midway with brass bridges and a coral overfull-island warning">
+    <div class="tide-mark" aria-hidden="true"><b></b><b></b></div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Link every marker. One tide chain.</h2><p>Each chart is a five-by-five, six-by-six or seven-by-seven sea lattice with eight to seventeen numbered islands. Two consecutive islands in the same row or column are linked by a visible lane, and that lane can hold zero, one or two bridge units. The chain is complete when every island has exactly its clue number of bridge units, no vertical active bridge crosses a horizontal active bridge, and all islands join into one connected network. Every stored crossing and daily chart was generated and re-checked by an independent solver that confirmed exactly one valid bridge plan.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Tap a marker, then a linked marker</h3><p>Tap an island to select it with a double brass ring. Tap a second island that sits in the same row or column with no island between. Tapping it cycles that lane from zero to one line, one line to two parallel lines, and back to zero. Each cycle step costs one tap and selection stays on the first island. Tapping empty sea or tapping the selected island clears selection for free. A non-linked island moves selection there for free with the message NOT IN LINE. SELECT A LINKED MARKER.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Watch the marks and crossings</h3><p>Every marker shows the exact number of bridge units it needs. If a marker is overfull it gets a coral ring and coral numeral, and the message names the cell, for example ROW 4 COL 3 OVERFULL. LIFT A LINE. If a new bridge would cross an active bridge, the move is refused at no tap cost: LINES CROSS. LIFT THE CROSSING LINK. Tap an active lane enough times to cycle it back to zero. UNDO restores the last change, exact tap count and selection; RESTART clears everything at zero taps.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Complete one connected chain</h3><p>The chain is complete when every island degree equals its clue and all islands connect. Finish in par taps for TRUE CHAIN, within six extra taps for STEADY CHAIN, or inside the budget for STRAINED CHAIN. Par is the sum of all solution bridge units; the budget is par plus ten. Passing the budget locks the board with TAPS SPENT. UNDO A TAP OR RESTART. UNDO still recovers play. HINT names an extra line to lift first, otherwise names the first lane to add, and never changes the board or charges a tap.</p></div>
+  </div>
+  <div class="proof-strip">
+    <div class="eq">5 x 5 <b>&nbsp; 9 ISLANDS &nbsp; -&gt; &nbsp;</b> PAR 10</div>
+    <small>Crossing 1 / 5 x 5 / nine markers / par 10 / budget 20 / HINT: ROW 1 COL 1: ADD A LINE RIGHT.</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign crossings</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Press Notes</span></div><div class="stat"><b>366</b><span>Daily chains</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a five-by-five low tide to the last landing.</h2><p>Each chapter holds fifteen crossings. Low Water opens on five-by-five charts with eight to eleven islands and par 7 to 13. First Ferry and Fog Bell widen to six-by-six with eleven to fourteen islands and par 10 to 18. Ebb Channel, Outer Shoal and Last Landing grow to seven-by-seven with fourteen to seventeen islands and par 14 to 21. Every chart was grown from a planted bridge network with a unique solution. An independent solver then re-checked all 90 campaign crossings and all 366 daily chains, all unique.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 CROSSINGS / 5 x 5</span><b>Low Water</b><small>Eight to eleven islands, par 7 to 13; first steps across the harbor ink.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 CROSSINGS / 6 x 6</span><b>First Ferry</b><small>Eleven to fourteen islands, par 10 to 18; the routes begin to braid.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 CROSSINGS / 6 x 6</span><b>Fog Bell</b><small>Six by six under a low fog bell; count the marks and watch every crossing.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 CROSSINGS / 7 x 7</span><b>Ebb Channel</b><small>Fourteen to seventeen islands, par 14 to 21; the wide estuary opens.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 CROSSINGS / 7 x 7</span><b>Outer Shoal</b><small>Seven by seven beyond the channel markers; every link matters.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 CROSSINGS / 7 x 7</span><b>Last Landing</b><small>The final fifteen charts before the dawn ferry leaves Saltwake.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A harbor chart that fits in one hand.</h2><p>Fog-cream islands with dark numerals and brass rims sit on harbor ink. Single bridges are one thick brass bar; double bridges are two parallel bars with clear air between them, so multiplicity reads without colour. Selection uses a double brass ring, a crossing conflict marks the blocking lane in coral, and an overfull marker turns its ring and numeral coral. Every warning is spelled out in words on the message line, for example ROW 4 COL 3 OVERFULL. LIFT A LINE.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Tide Chain title screen with brass and cream lettering for Compile Errors Volume II Book 18"><figcaption>The Tide Chain / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Crossing one fresh: a five-by-five chart with nine numbered sea markers"><figcaption>Crossing 1 / Low Water</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Crossing two midway with brass single and double bridges and a coral overfull warning"><figcaption>Crossing 2 / overfull cue</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Chain Complete overlay showing TRUE CHAIN at par 7"><figcaption>Chain complete / TRUE CHAIN</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter two crossing sixteen on a six-by-six chart"><figcaption>Chapter II / First Ferry</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter four crossing forty-six on a seven-by-seven chart"><figcaption>Chapter IV / Ebb Channel</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Crossing ninety on a seven-by-seven chart midway through the solve"><figcaption>Crossing 90 / Last Landing</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Crossing Index with six chapter tabs and fifteen crossing tiles carrying rating badges"><figcaption>Crossing Index / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Press Notes screen with four open note cards"><figcaption>Press Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Press note detail on fog-cream paper reading Two Groups"><figcaption>Press Note / Two Groups</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Play the Tide Chain manual with five rules on a fog-cream card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily Chain screen for one January on a five-by-five chart"><figcaption>Daily chain / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily chain</div>
+    <h3>One fresh chart every day.</h3>
+    <p>Each calendar date picks its own chart and unique bridge network from a fixed seed, so every player receives the same daily chain on the same day. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling five-by-five, six-by-six and seven-by-seven tiers with ten, thirteen and sixteen islands. There is no streak to lose and no timer to beat. The opening daily, 1 January 2027, is five by five with ten islands, par 12 and budget 22; HINT at the opening reads ROW 1 COL 1: ADD A LINE RIGHT. The closing daily, 1 January 2028, is seven by seven with sixteen islands, par 16 and budget 26; HINT at the opening reads ROW 2 COL 6: ADD A LINE RIGHT.</p>
+    <ul><li><b>Press Notes:</b> eight original notes from the Saltwake night shift, each with a kicker, a title and a short essay. Restoring crossings 1, 12, 26, 40, 54, 68, 80 and 90 files The First Marker, Double Line, Across the Channel, The Ledger of Degrees, Two Groups, The Missing Pier, One Network and The Tide Chain.</li><li><b>TRUE CHAIN, STEADY CHAIN or STRAINED CHAIN:</b> a clean solve at par earns TRUE CHAIN, within six extra taps earns STEADY CHAIN, and anywhere inside the budget earns STRAINED CHAIN. Passing the budget is TORN CHAIN. Every crossing can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Soft buoy ticks, low wooden taps, muted knocks and warm chimes are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily chain screen for one January on a five-by-five chart"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long night shift.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per chart</h3><p>Every campaign crossing was grown from a planted bridge network with one or two bridge units per lane and kept only when an exact propagation solver found exactly one legal bridge plan. A completely independent solver then re-checked all 90 campaign crossings and all 366 daily chains with a separate algorithm, and every one of the 456 charts had exactly one solution matching the stored network.</p><small>All 90 campaign crossings and 366 daily chains are verified unique by an independent solver.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every chart gives ten spare taps beyond par, so the budget is par plus ten. UNDO restores the last bridge change with the exact earlier tap count and selection and costs nothing. RESTART returns the opening chart at zero taps. HINT first names an extra line to lift, otherwise names the first lane to add in the right direction, without touching the board or charging a tap.</p><small>Unlimited undo, restart and hints. No chart is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 crossings, 366 daily chains and eight Press Notes live on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap within three seconds.</p><small>All chapters, crossings, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The harbor is quiet. Lay the first bridge.</h2><p>No real ferry office, estuary, institution or historical chart appears in The Tide Chain. Just ninety fictional crossings, eight notes and one night shift waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Tide Chain / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

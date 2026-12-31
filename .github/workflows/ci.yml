@@ -1,0 +1,117 @@
+name: tidechain-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb wget unzip python3-pip
+          python3 -m pip install --quiet pillow
+
+      - name: Download Godot 4.8 (Linux)
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Import assets
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
+
+      - name: Verify project config and main-scene boot
+        run: |
+          grep -q 'run/main_scene="res://scenes/Main.tscn"' project.godot
+          grep -q 'config/icon="res://assets/icon.png"' project.godot
+          grep -q 'window/handheld/orientation=1' project.godot
+          grep -q 'window/stretch/aspect="expand"' project.godot
+          grep -q 'import_etc2_astc=true' project.godot
+          test -f export_presets.cfg
+          grep -q 'com.lixing.compileerrorstidechain' export_presets.cfg
+          grep -q 'targeted_device_family=0' export_presets.cfg
+          grep -q 'application/min_ios_version="16.0"' export_presets.cfg
+          grep -q 'application/export_project_only=true' export_presets.cfg
+          test -f assets/icon.png
+          timeout 25 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 3 || test $? -eq 124
+
+      - name: Rules, 90 crossings, 366 daily chains and 8 Press Notes
+        run: |
+          timeout 300 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 300000 --script tests/test_rules.gd
+
+      - name: UI smoke (coach, select, cycle lines, crossing, overfull, undo, restart, taps spent, index, notes, daily, settings, all 90 crossings)
+        run: |
+          timeout 360 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 300000 --script tests/smoke_ui.gd
+
+      - name: Check icon, web fonts and gallery assets
+        run: |
+          test -f assets/icon.png
+          test -f web/icon.png
+          cmp assets/icon.png web/icon.png
+          test -f web/fonts/Lato-Regular.ttf
+          test -f web/fonts/Lato-Bold.ttf
+          test -f web/fonts/Lato-Black.ttf
+          test -f web/fonts/ShareTechMono-Regular.ttf
+          test -f web/fonts/OFL-Lato.txt
+
+      - name: Capture 14 screens (360x640)
+        run: |
+          mkdir -p shots
+          TC_SHOT_DIR="$PWD/shots" TC_SHOT_TAG=std \
+            xvfb-run -a -s "-screen 0 360x640x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x640 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots/*.png | wc -l)" -eq 14 || { echo "shots wrong count"; exit 1; }
+
+      - name: Capture 14 tall screens (360x780)
+        run: |
+          mkdir -p shots_tall
+          TC_SHOT_DIR="$PWD/shots_tall" TC_SHOT_TAG=tall \
+            xvfb-run -a -s "-screen 0 360x780x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x780 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots_tall/*.png | wc -l)" -eq 14 || { echo "tall shots wrong count"; exit 1; }
+
+      - name: Capture 14 wide screens (480x640)
+        run: |
+          mkdir -p shots_wide
+          TC_SHOT_DIR="$PWD/shots_wide" TC_SHOT_TAG=wide \
+            xvfb-run -a -s "-screen 0 480x640x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 480x640 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots_wide/*.png | wc -l)" -eq 14 || { echo "wide shots wrong count"; exit 1; }
+
+      - name: Compose App Store frames, web shots, contact sheets and facts
+        run: |
+          python3 tools/make_store_shots.py
+          python3 tools/make_web_shots.py
+          python3 tools/make_contact_sheet.py
+          python3 tools/make_web_facts.py
+
+      - name: Validate Pages bundle, store assets, ASCII guard and export preset
+        run: python3 tools/check_pages.py
+
+      - name: Upload captures, store frames and contact sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: tidechain-shots
+          path: |
+            shots/*.png
+            shots_tall/*.png
+            shots_wide/*.png
+            store/*.png
+            docs/contact_sheet.png
+            docs/contact_tall.png
+            docs/contact_wide.png
+            docs/contact_store_iphone.png
+            docs/contact_store_ipad.png
+            assets/icon.png
+          if-no-files-found: error

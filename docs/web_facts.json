@@ -1,0 +1,210 @@
+{
+  "book": 18,
+  "campaign_count": 90,
+  "chapter_count": 6,
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Low Water"
+    },
+    {
+      "index": 1,
+      "title": "First Ferry"
+    },
+    {
+      "index": 2,
+      "title": "Fog Bell"
+    },
+    {
+      "index": 3,
+      "title": "Ebb Channel"
+    },
+    {
+      "index": 4,
+      "title": "Outer Shoal"
+    },
+    {
+      "index": 5,
+      "title": "Last Landing"
+    }
+  ],
+  "crossing1": {
+    "budget": 20,
+    "clue_sum": 20,
+    "cols": 5,
+    "hint_message": "ROW 1 COL 1: ADD A LINE RIGHT.",
+    "island_count": 9,
+    "par": 10,
+    "rows": 5,
+    "solution_edges": 8
+  },
+  "crossing16": {
+    "budget": 23,
+    "clue_sum": 26,
+    "cols": 6,
+    "hint_message": "ROW 2 COL 1: ADD A LINE RIGHT.",
+    "island_count": 12,
+    "par": 13,
+    "rows": 6,
+    "solution_edges": 11
+  },
+  "crossing2": {
+    "budget": 17,
+    "clue_sum": 14,
+    "cols": 5,
+    "hint_message": "ROW 3 COL 1: ADD A LINE RIGHT.",
+    "island_count": 8,
+    "par": 7,
+    "rows": 5,
+    "solution_edges": 7
+  },
+  "crossing46": {
+    "budget": 27,
+    "clue_sum": 34,
+    "cols": 7,
+    "hint_message": "ROW 1 COL 1: ADD A LINE RIGHT.",
+    "island_count": 15,
+    "par": 17,
+    "rows": 7,
+    "solution_edges": 14
+  },
+  "crossing61": {
+    "budget": 24,
+    "clue_sum": 28,
+    "cols": 7,
+    "hint_message": "ROW 1 COL 1: ADD A LINE RIGHT.",
+    "island_count": 15,
+    "par": 14,
+    "rows": 7,
+    "solution_edges": 14
+  },
+  "crossing8": {
+    "budget": 22,
+    "clue_sum": 24,
+    "cols": 5,
+    "hint_message": "ROW 1 COL 1: ADD A LINE RIGHT.",
+    "island_count": 11,
+    "par": 12,
+    "rows": 5,
+    "solution_edges": 10
+  },
+  "crossing90": {
+    "budget": 26,
+    "clue_sum": 32,
+    "cols": 7,
+    "hint_message": "ROW 2 COL 1: ADD A LINE RIGHT.",
+    "island_count": 15,
+    "par": 16,
+    "rows": 7,
+    "solution_edges": 15
+  },
+  "daily20270101": {
+    "budget": 22,
+    "clue_sum": 24,
+    "cols": 5,
+    "date": "2027-01-01",
+    "hint_message": "ROW 1 COL 1: ADD A LINE RIGHT.",
+    "island_count": 10,
+    "par": 12,
+    "rows": 5,
+    "solution_edges": 9
+  },
+  "daily20280101": {
+    "budget": 26,
+    "clue_sum": 32,
+    "cols": 7,
+    "date": "2028-01-01",
+    "hint_message": "ROW 2 COL 6: ADD A LINE RIGHT.",
+    "island_count": 16,
+    "par": 16,
+    "rows": 7,
+    "solution_edges": 16
+  },
+  "daily_count": 366,
+  "daily_end": "2028-01-01",
+  "daily_start": "2027-01-01",
+  "note_count": 8,
+  "notes": [
+    {
+      "id": "n01",
+      "kicker": "LOW WATER",
+      "title": "The First Marker",
+      "unlock_crossing": 1
+    },
+    {
+      "id": "n02",
+      "kicker": "FIRST FERRY",
+      "title": "Double Line",
+      "unlock_crossing": 12
+    },
+    {
+      "id": "n03",
+      "kicker": "FOG BELL",
+      "title": "Across the Channel",
+      "unlock_crossing": 26
+    },
+    {
+      "id": "n04",
+      "kicker": "EBB CHANNEL",
+      "title": "The Ledger of Degrees",
+      "unlock_crossing": 40
+    },
+    {
+      "id": "n05",
+      "kicker": "OUTER SHOAL",
+      "title": "Two Groups",
+      "unlock_crossing": 54
+    },
+    {
+      "id": "n06",
+      "kicker": "NIGHT SHIFT",
+      "title": "The Missing Pier",
+      "unlock_crossing": 68
+    },
+    {
+      "id": "n07",
+      "kicker": "LAST LIGHT",
+      "title": "One Network",
+      "unlock_crossing": 80
+    },
+    {
+      "id": "n08",
+      "kicker": "LAST LANDING",
+      "title": "The Tide Chain",
+      "unlock_crossing": 90
+    }
+  ],
+  "par_range_campaign": [
+    7,
+    21
+  ],
+  "par_range_daily": [
+    9,
+    22
+  ],
+  "series": "Compile Errors: Volume II",
+  "tiers": [
+    {
+      "campaign": 15,
+      "cols": 5,
+      "daily": 122,
+      "daily_islands": 10,
+      "rows": 5
+    },
+    {
+      "campaign": 30,
+      "cols": 6,
+      "daily": 122,
+      "daily_islands": 13,
+      "rows": 6
+    },
+    {
+      "campaign": 45,
+      "cols": 7,
+      "daily": 122,
+      "daily_islands": 16,
+      "rows": 7
+    }
+  ],
+  "title": "Compile Errors: The Tide Chain"
+}
