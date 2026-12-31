@@ -3,13 +3,13 @@
 ## Current state
 
 - Book 18 of Compile Errors: Volume II.
-- Version: 1.0, not yet uploaded and not submitted for App Store review.
-- Bundle ID: com.lixing.compileerrorstidechain.
+- Version: 1.0 (Build 1 signed IPA archived; not yet uploaded and not submitted for App Store review).
+- Bundle ID: com.lixing.compileerrorstidechain, registered as ASC bundle resource H3YPW8F766 under team 98KA35Y747.
 - SKU: tidechain-ios-001.
-- App Apple ID: not assigned yet.
+- App Apple ID: not assigned yet; ASC app record pending manual ASC web login.
 - Public App Store link: not available yet; assign only after M3 creates the app record and approval.
-- State: M2 complete locally; M3 release pipeline (GitHub repository, Pages, remote CI, review recording, App Store Connect record, archive upload, submission) not started. No approval or launch is claimed.
-- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8; M3 archive target is Xcode 27 / iOS 27 SDK.
+- State: M2 complete locally; M3 in progress. GitHub repository, Pages, remote CI, review recording and signed Xcode 27 archive are complete. ASC app record, metadata, privacy, availability, Build 1 upload and submission are blocked on ASC web login. No approval or launch is claimed.
+- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8; archived with Xcode 27.3 / iOS 27.3 SDK.
 - Price: USD 2.99 premium; supply 174 of 175 territories with only China mainland off.
 
 ## M0 local verification completed
@@ -34,10 +34,19 @@
 - Icon: `tools/make_icon.py` wrote `assets/icon.png`, 1024x1024 opaque RGB, 158,079 bytes; `web/icon.png` is a byte-identical copy (same SHA-256). Web fonts in `web/fonts/` are Lato Regular, Bold and Black, Share Tech Mono and OFL-Lato.txt; no Semibold file is shipped or referenced.
 - Store frames: `tools/make_store_shots.py` wrote `store/iphone-01..08.png` (1320x2868) and `store/ipad-01..06.png` (2064x2752), 14 hash-unique frames. Frame 1 on iPhone is live gameplay of Crossing 2 midway with the live mark, link, par and tap HUD plus the coral overfull-island cue; frame 1 on iPad is live gameplay of Crossing 16 midway on a 6x6 chart. Contact sheets `docs/contact_store_iphone.png` and `docs/contact_store_ipad.png` inspected with no clipping or overlap.
 - Web: `index.html`, `privacy.html`, `support.html` are static English ASCII pages with no script and no external URL; 12 gallery JPEGs in `web/shots/shot-01..12.jpg` at 360x640; `docs/web_facts.json` generated from `data/levels.json` and checked against source facts (Crossing 1 hint `ROW 1 COL 1: ADD A LINE RIGHT.`, Crossing 90 hint `ROW 2 COL 1: ADD A LINE RIGHT.`, opening daily hint `ROW 1 COL 1: ADD A LINE RIGHT.`, closing daily hint `ROW 2 COL 6: ADD A LINE RIGHT.`).
-- Metadata: `docs/APP_STORE_METADATA_DRAFT.md` with identity, 153-char promotional text, description including "No guessing", 93-char keywords, planned URLs, privacy posture, 3,975-char Guideline 2.1 review-notes draft with a `9. Review recording` section and screenshot inventory.
+- Metadata: `docs/APP_STORE_METADATA_DRAFT.md` with identity, 153-char promotional text, description including "No guessing", 93-char keywords, planned URLs, privacy posture, final 3,984-char Guideline 2.1 review notes with a `9. Review recording` section and screenshot inventory.
 - Config: `export_presets.cfg` (iOS, bundle `com.lixing.compileerrorstidechain`, team `98KA35Y747`, minimum iOS 16.0, targeted device family 0, project-only export, launch color matching harbor ink); `.github/workflows/ci.yml` (`tidechain-ci`, artifact `tidechain-shots`) invokes every tool it calls and checks icon, fonts, preset and ASCII guards.
 - Checks: `python tools/check_pages.py` printed `PAGES PASS: 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures (std/tall/wide), export preset, docs`. Shared quality gate printed `SUMMARY fails=0 warns=0`; saved report `docs/quality_gate.json`.
-- Not yet done at M2: GitHub repository and remote CI, published Pages, review recording, App Store Connect app record, metadata and privacy questionnaire, build archive and upload, submission. No build or upload has been attempted.
+- Not yet done at M2: GitHub repository and remote CI, published Pages, review recording, App Store Connect app record, metadata and privacy questionnaire, build archive and upload, submission. No build or upload has been attempted at M2 close.
+
+## M3 release progress
+
+- Repository and Pages: `lm203688/tidechain` release code commit `11cf279777e291f094e310d86f582def7da4ff85` (this M3 progress documentation is a follow-up commit); Pages at `https://lm203688.github.io/tidechain/`; index, privacy and support pages HTTP 200; remote `tidechain-ci` run `53031213753` success; Pages run `53031207788` success.
+- Review recording: `review-recording/tidechain-1.0-review-recording.mp4`, 121.1 s, 720x1280, 20 fps, silent H.264, 1,551,107 bytes, MD5 `57930474068ab10ce74d7564970ba0fc`. Xvfb capture run `53035610650` success, artifact `18359206695`. Driver log: first-run coach; Crossing 1 single/double lines, crossing refusal, overfull warning, UNDO, HINT, clean par solve TRUE CHAIN at 10 taps; Crossing 2, Crossing 16 (6x6) and Crossing 46 (7x7) solved; Crossing Index; unlocked Press Note; HOW TO PLAY; daily chain; SETTINGS. Trimmed 3.9 s lead-in black; blackdetect on final reports no black segments. First capture run `53031370656` was discarded because the driver read a non-existent engine field and solved zero crossings.
+- Bundle and archive: bundle ID `com.lixing.compileerrorstidechain` registered as ASC resource `H3YPW8F766`. Workflow `.github/workflows/tidechain-ios-archive.yml` uploaded to `lm203688/followdeck-ios`; dispatch run `53036427330` success with upload false: Xcode 27.3, SDK 27.3, archive success, exported signed IPA artifact `tidechain-ipa` (artifact `18358518458`, 28,009,848 bytes), bundle `com.lixing.compileerrorstidechain`, version 1.0 build 1, minimum iOS 16.0, arm64, Apple Distribution Xing Li (98KA35Y747), get-task-allow false. Upload step skipped by design because the ASC app record is not created yet.
+- ASC blocker: dedicated Edge CDP profile on port 9223 is at `/login?targetUrl=%2Fapps&authResult=FAILED`, `/olympus/v1/session` returns 401. User skipped the manual login request. No ASC app record exists (`GET /v1/apps?filter[bundleId]=com.lixing.compileerrorstidechain` returns data empty), so App Apple ID is unassigned and no metadata, screenshots, pricing, privacy, availability, build upload or submission has been written.
+- Prepared after app record exists: `setup.py` (metadata, categories, age rating, review detail, 14 screenshots, 2.99 price), `get_ids.py`, `attach_recording.py`, `submit.py`; final notes 3,984 ASCII chars including attachment name. Manual ASC web steps remain for app creation, Data Not Collected privacy publish, and availability excluding CHN.
+- Submission: not submitted; no approval or launch is claimed.
 
 ## Next gates
 
