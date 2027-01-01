@@ -2,7 +2,7 @@
 
 Book 18 of Compile Errors: Volume II. A calm Hashiwokakero (Bridges) logic puzzle for iPhone and iPad, built with Godot 4.8.
 
-Status: M3 in progress. M0 rules/data, M1 playable UI and captures, M2 release assets, and M3 GitHub repository, Pages, CI, review recording and signed Xcode 27 IPA are complete. ASC app record, metadata, privacy, availability, Build 1 upload and submission await manual ASC web login; App Apple ID is not assigned yet; no approval or launch is claimed.
+Status: M3 complete and submitted for App Store review. App Apple ID 6854980646; version 1.0 (build 1) and submission 25eac6b8-aa20-4c56-bc05-dd9b31e1a204 are WAITING_FOR_REVIEW as of 2027-01-01T04:44:53.348Z. No approval or launch is claimed.
 
 ## M0 layout
 
@@ -62,9 +62,9 @@ Expected UI smoke: `UI CHECKS: 5578 assertions, 0 failures` / `UI TEST PASS`.
 ## M3 status
 
 - Repo `https://github.com/lm203688/tidechain`; Pages `https://lm203688.github.io/tidechain/`; index, privacy and support pages HTTP 200; CI `tidechain-ci` and Pages runs success.
-- Final review recording `review-recording/tidechain-1.0-review-recording.mp4`: 121.1 s, 720x1280, 20 fps, silent H.264, 1,551,107 bytes, MD5 `57930474068ab10ce74d7564970ba0fc`; drive log confirms all four clean par solves and every screen.
-- ASC bundle resource `H3YPW8F766`; Xcode 27.3 signed archive run `53036427330` success, IPA artifact `tidechain-ipa` `18358518458` (28,009,848 bytes), version 1.0 build 1, minOS 16.0, arm64; upload skipped because ASC app record is not created yet.
-- Blocker: ASC web login expired and was skipped; no App Apple ID yet. Local `setup.py`, `get_ids.py`, `attach_recording.py` and `submit.py` are ready for after the app record exists.
+- Final review recording `review-recording/tidechain-1.0-review-recording.mp4`: 121.1 s, 720x1280, 20 fps, silent H.264, 1,551,107 bytes, MD5 `57930474068ab10ce74d7564970ba0fc`; driver log confirms all four clean par solves and every screen. Uploaded to ASC as attachment `799f17bd-7828-42a1-9be2-757de1c64111`, state COMPLETE; review notes 3,984 ASCII chars.
+- ASC App Apple ID `6854980646`; bundle resource `H3YPW8F766`. Archive/upload run `53089588898` success with Xcode 27.3, iOS 27.3 SDK and upload true; Build 1 `405f77ab-dfab-485d-bcad-49fd0e1cd242` VALID, minOS 16.0, usesNonExemptEncryption false, bound to version 1.0.
+- Store data: USD 2.99, GAMES/GAMES_PUZZLE/GAMES_BOARD, FOUR_PLUS, 14/14 screenshots COMPLETE, Data Not Collected published, 174 of 175 territories on with only CHN off. Submission `25eac6b8-aa20-4c56-bc05-dd9b31e1a204` submitted 2027-01-01T04:44:53.348Z; submission and version both WAITING_FOR_REVIEW; binary and metadata frozen for review. No approval or launch is claimed.
 
 ```powershell
 python tools/make_icon.py
