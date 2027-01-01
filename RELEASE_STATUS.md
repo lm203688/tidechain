@@ -3,12 +3,12 @@
 ## Current state
 
 - Book 18 of Compile Errors: Volume II.
-- Version: 1.0 (Build 1 signed IPA archived; not yet uploaded and not submitted for App Store review).
+- Version: 1.0 (Build 1 uploaded, VALID, bound to version 1.0 and submitted for App Store review).
 - Bundle ID: com.lixing.compileerrorstidechain, registered as ASC bundle resource H3YPW8F766 under team 98KA35Y747.
 - SKU: tidechain-ios-001.
-- App Apple ID: not assigned yet; ASC app record pending manual ASC web login.
-- Public App Store link: not available yet; assign only after M3 creates the app record and approval.
-- State: M2 complete locally; M3 in progress. GitHub repository, Pages, remote CI, review recording and signed Xcode 27 archive are complete. ASC app record, metadata, privacy, availability, Build 1 upload and submission are blocked on ASC web login. No approval or launch is claimed.
+- App Apple ID: 6854980646.
+- Public App Store link after approval: https://apps.apple.com/app/id6854980646 (not live yet; no approval claimed).
+- State: M3 complete. App record, metadata, screenshots, price, privacy, availability, review recording, Build 1 upload and submission are complete. Version 1.0 and submission 25eac6b8-aa20-4c56-bc05-dd9b31e1a204 are WAITING_FOR_REVIEW as of 2027-01-01T04:44:53.348Z. No approval or launch is claimed.
 - Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8; archived with Xcode 27.3 / iOS 27.3 SDK.
 - Price: USD 2.99 premium; supply 174 of 175 territories with only China mainland off.
 
@@ -43,18 +43,14 @@
 
 - Repository and Pages: `lm203688/tidechain` release code commit `11cf279777e291f094e310d86f582def7da4ff85` (this M3 progress documentation is a follow-up commit); Pages at `https://lm203688.github.io/tidechain/`; index, privacy and support pages HTTP 200; remote `tidechain-ci` run `53031213753` success; Pages run `53031207788` success.
 - Review recording: `review-recording/tidechain-1.0-review-recording.mp4`, 121.1 s, 720x1280, 20 fps, silent H.264, 1,551,107 bytes, MD5 `57930474068ab10ce74d7564970ba0fc`. Xvfb capture run `53035610650` success, artifact `18359206695`. Driver log: first-run coach; Crossing 1 single/double lines, crossing refusal, overfull warning, UNDO, HINT, clean par solve TRUE CHAIN at 10 taps; Crossing 2, Crossing 16 (6x6) and Crossing 46 (7x7) solved; Crossing Index; unlocked Press Note; HOW TO PLAY; daily chain; SETTINGS. Trimmed 3.9 s lead-in black; blackdetect on final reports no black segments. First capture run `53031370656` was discarded because the driver read a non-existent engine field and solved zero crossings.
-- Bundle and archive: bundle ID `com.lixing.compileerrorstidechain` registered as ASC resource `H3YPW8F766`. Workflow `.github/workflows/tidechain-ios-archive.yml` uploaded to `lm203688/followdeck-ios`; dispatch run `53036427330` success with upload false: Xcode 27.3, SDK 27.3, archive success, exported signed IPA artifact `tidechain-ipa` (artifact `18358518458`, 28,009,848 bytes), bundle `com.lixing.compileerrorstidechain`, version 1.0 build 1, minimum iOS 16.0, arm64, Apple Distribution Xing Li (98KA35Y747), get-task-allow false. Upload step skipped by design because the ASC app record is not created yet.
-- ASC blocker: dedicated Edge CDP profile on port 9223 is at `/login?targetUrl=%2Fapps&authResult=FAILED`, `/olympus/v1/session` returns 401. User skipped the manual login request. No ASC app record exists (`GET /v1/apps?filter[bundleId]=com.lixing.compileerrorstidechain` returns data empty), so App Apple ID is unassigned and no metadata, screenshots, pricing, privacy, availability, build upload or submission has been written.
-- Prepared after app record exists: `setup.py` (metadata, categories, age rating, review detail, 14 screenshots, 2.99 price), `get_ids.py`, `attach_recording.py`, `submit.py`; final notes 3,984 ASCII chars including attachment name. Manual ASC web steps remain for app creation, Data Not Collected privacy publish, and availability excluding CHN.
-- Submission: not submitted; no approval or launch is claimed.
+- Bundle and archive: bundle ID `com.lixing.compileerrorstidechain` registered as ASC resource `H3YPW8F766`. Workflow `.github/workflows/tidechain-ios-archive.yml` in `lm203688/followdeck-ios` was first verified with upload false on run `53036427330` (signed IPA artifact `tidechain-ipa` `18358518458`, 28,009,848 bytes). After the ASC app record was created, run `53089588898` completed all steps success with upload true: Xcode 27.3, SDK 27.3, archive, export, IPA verification and App Store Connect upload all succeeded. Build 1 `405f77ab-dfab-485d-bcad-49fd0e1cd242` is VALID, minOsVersion 16.0, usesNonExemptEncryption false, uploadedDate 2026-12-31T20:43:16-08:00, and is bound to version 1.0.
+- ASC record and store data: App Apple ID `6854980646`, version `742977d4-06dd-49bd-bdca-b810b0adcb23`, appInfo `30ab81f2-11f9-4a98-9dfd-a54498be8ccf`, version localization `4f300cb2-9ced-475d-a545-fa3825147a4a`, appInfo localization `909d1f63-a73c-4571-a4b3-a75bb5accb10`, reviewDetail `773b5401-57c9-4f2b-91b6-1302cebb6270`. Subtitle 26, promotional text 153, keywords 93, description 2,031, review notes 3,984 ASCII chars; GAMES / GAMES_PUZZLE / GAMES_BOARD; FOUR_PLUS; copyright `2026 Xing Li`; price USD 2.99 schedule present; 14/14 screenshots COMPLETE; review recording attachment `799f17bd-7828-42a1-9be2-757de1c64111` COMPLETE; Data Not Collected published; availability 175 rows with only CHN off (174 of 175 territories on).
+- Submission: created `25eac6b8-aa20-4c56-bc05-dd9b31e1a204`, item `MjVlYWM2YjgtYWEyMC00YzU2LWJjMDUtZGQ5YjMxZTFhMjA0fDZ8ODk5NTA3NjYx`, submittedDate `2027-01-01T04:44:53.348Z`. Readback: submission WAITING_FOR_REVIEW; version appStoreState and appVersionState both WAITING_FOR_REVIEW. Review binary and metadata are frozen. No approval or launch is claimed.
 
 ## Next gates
 
-- M3: create public repository `lm203688/tidechain`, push the project, enable Pages at `https://lm203688.github.io/tidechain/`, verify remote CI success and artifact `tidechain-shots`, and confirm index, privacy and support pages return HTTP 200.
-- M3: record and attach the Guideline 2.1 review recording, then update the review-notes draft with actual attachment and recording details while keeping 3,500-3,999 ASCII characters and no pending text.
-- M3: create the App Store Connect record, fill metadata, price USD 2.99, GAMES / GAMES_PUZZLE / GAMES_BOARD, 4+, copyright 2026 Xing Li, publish Data Not Collected, configure 174 of 175 territories with only CHN off, upload 14 screenshots, archive and upload Build 1 with Xcode 27 / iOS 27 SDK, bind to version 1.0, submit via reviewSubmissions and read back WAITING_FOR_REVIEW.
-- While WAITING_FOR_REVIEW: freeze binary and metadata; notify only on a state change or page problem.
-- On READY_FOR_SALE: notify the user with `https://apps.apple.com/app/id<APP_ID>`, back up source, 42 captures, 14 store frames, metadata, pages and releases to the TideChain folder under the existing Windows iOS game backup root as zip plus extracted tree excluding `.git`, `.godot`, build caches and all secrets/tokens/credentials, and update backup manifest and checksum JSON. Calibrate any retrospective only with real App Store Connect data.
+- While WAITING_FOR_REVIEW: freeze binary and ASC metadata; notify only on a state change or page problem.
+- On READY_FOR_SALE: notify the user with `https://apps.apple.com/app/id6854980646`, back up source, 42 captures, 14 store frames, metadata, pages and releases to the TideChain folder under the existing Windows iOS game backup root as zip plus extracted tree excluding `.git`, `.godot`, build caches and all secrets/tokens/credentials, and update backup manifest and checksum JSON. Calibrate any retrospective only with real App Store Connect data.
 - On rejection: read appStoreReviewDetail, submission items, messages and reviewer feedback, explain the cited issue in Chinese, fix and resubmit.
 
 ## Constraints
